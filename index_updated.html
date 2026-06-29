@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Planner</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffb6c1,#ff69b4);display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.card{background:#fff;padding:24px;border-radius:18px;max-width:420px;width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.page{display:none}.page.active{display:block}
+button{width:100%;padding:12px;margin-top:12px;border:none;border-radius:10px;background:#ff4f8b;color:#fff;font-size:16px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{font-size:12px;color:#777;font-weight:bold}
+.date,.opt{padding:8px;background:#ffeaf2;border-radius:8px;cursor:pointer;margin:4px 0}
+.sel{background:#ff4f8b;color:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="page active" id="p1"><h2>💖 Hey My Dopamine, will you go on a date with me just like our very first date?</h2><button onclick="go(2)">Yes ❤️</button></div>
+<div class="page" id="p2"><h2>📅 Select Date</h2><div class="calendar" id="cal"></div><button onclick="go(3)">Next</button></div>
+<div class="page" id="p3"><h2>⏰ Select Time</h2>
+<div class="opt" onclick="pick(this,'time')">3:00 PM</div><div class="opt" onclick="pick(this,'time')">5:00 PM</div><div class="opt" onclick="pick(this,'time')">7:00 PM</div><div class="opt" onclick="pick(this,'time')">9:00 PM</div>
+<button onclick="go(4)">Next</button></div>
+<div class="page" id="p4"><h2>🍽️ Select Food</h2>
+<div class="opt" onclick="pick(this,'food')">🇧🇩 Deshi Food</div><div class="opt" onclick="pick(this,'food')">🍝 Italian Food</div><div class="opt" onclick="pick(this,'food')">🥩 Continental Food</div><div class="opt" onclick="pick(this,'food')">🥡 Chinese Food</div>
+<button onclick="go(5)">Next</button></div>
+<div class="page" id="p5"><h2>📍 Select Location</h2>
+<div class="opt" onclick="pick(this,'loc')">Mirpur</div><div class="opt" onclick="pick(this,'loc')">Gulshan</div><div class="opt" onclick="pick(this,'loc')">300 Feet</div><div class="opt" onclick="pick(this,'loc')">Diabari</div>
+<button onclick="go(6)">Next</button></div>
+<div class="page" id="p6"><h2>🎉 Yay! It's a Date! ❤️</h2><div id="sum"></div></div>
+</div>
+<script>
+let data={date:'',time:'',food:'',loc:''};
+function go(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');if(n==6){sum.innerHTML=`<p>📅 <b>${data.date}</b></p><p>⏰ <b>${data.time}</b></p><p>🍽️ <b>${data.food}</b></p><p>📍 <b>${data.loc}</b></p><h3>I can't wait to see you! 🥹❤️</h3>`}}
+const cal=document.getElementById('cal');['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>{let d=document.createElement('div');d.className='day';d.textContent=x;cal.appendChild(d)});for(let i=0;i<3;i++)cal.appendChild(document.createElement('div'));for(let i=1;i<=31;i++){let e=document.createElement('div');e.className='date';e.textContent=i;e.onclick=()=>{document.querySelectorAll('.date').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');data.date=i+' July 2026'};cal.appendChild(e);}
+function pick(el,t){document.querySelectorAll('#p'+({time:3,food:4,loc:5}[t])+' .opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');data[t]=el.textContent;}
+</script>
+</body></html>
